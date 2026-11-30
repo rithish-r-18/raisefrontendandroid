@@ -83,7 +83,7 @@ const SettingAccordion = ({ title, icon, items, type }) => {
                 {/* 2. Toggle Switch */}
              {item.hasSwitch && (
                   <Switch
-                    trackColor={{ false: "#CBD5E1", true: "#4259FA" }} 
+                    trackColor={{ false: "#CBD5E1", true: "#CBD5E1" }} 
                     thumbColor={(toggleValues[item.title] ?? item.defaultVal) ? "#FFFFFF" : "#FFFFFF"}
                     onValueChange={() => handleToggle(item.title)}
                     value={toggleValues[item.title] ?? item.defaultVal}

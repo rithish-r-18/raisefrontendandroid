@@ -1,15 +1,15 @@
+import { Ionicons } from "@expo/vector-icons"; // Use @expo/vector-icons for best Expo compatibility
 import { useRouter } from "expo-router";
 import { Image, Platform, StatusBar, StyleSheet, TouchableOpacity, View } from "react-native";
 import { heightPercentageToDP as hp, widthPercentageToDP as wp } from 'react-native-responsive-screen';
-import Ionicons from "react-native-vector-icons/Ionicons";
 
 const Header = ({ openDrawer }) => {
-
   const router = useRouter();
 
   return (
     <View style={styles.header}>
-      <TouchableOpacity onPress={openDrawer}>
+      {/* LEFT LOGO */}
+      <TouchableOpacity onPress={openDrawer} activeOpacity={0.7}>
         <Image
           source={require("../../assets/images/Logo.png")}
           style={styles.headerLogo}
@@ -17,13 +17,15 @@ const Header = ({ openDrawer }) => {
         />
       </TouchableOpacity>
 
+      {/* RIGHT SIDE */}
       <View style={styles.headerRight}>
         <TouchableOpacity
           onPress={() => router.push("/Notifications")}
+          activeOpacity={0.7}
         >
           <Ionicons
             name="notifications-outline"
-            size={24}
+            size={hp('3%')}
             color="#333"
             style={styles.headerIcon}
           />
@@ -34,7 +36,9 @@ const Header = ({ openDrawer }) => {
           style={styles.avatar}
         />
 
-        <Ionicons name="ellipsis-vertical" size={24} color="#333" />
+        <TouchableOpacity activeOpacity={0.7}>
+          <Ionicons name="ellipsis-vertical" size={hp('3%')} color="#333" />
+        </TouchableOpacity>
       </View>
     </View>
   );
@@ -46,28 +50,37 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     backgroundColor: "#FFF",
-    paddingVertical: 8,
-    paddingHorizontal: 18,
-    borderRadius: 30,
-    marginTop: Platform.OS === "android" ? StatusBar.currentHeight : 30,
-    marginBottom: 24,
+    paddingVertical: hp('1.2%'),
+    paddingHorizontal: wp('5%'),
+    borderRadius: wp('8%'),
+    marginHorizontal: wp('4%'),
+    // Platform-specific spacing to handle status bars correctly
+    marginTop: Platform.OS === "android" ? StatusBar.currentHeight + 10 : hp('1%'),
+    marginBottom: hp('2%'),
+    // iOS Shadow
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    // Android Shadow
+    elevation: 4,
   },
   headerRight: {
     flexDirection: "row",
     alignItems: "center",
   },
   headerIcon: {
-    marginRight: 15,
+    marginRight: wp('4%'),
   },
   headerLogo: {
-    height: hp('6%'),
+    height: hp('5%'),
     width: wp('10%'),
   },
   avatar: {
-    width: wp('8%'),
-    height: wp('8%'),
-    borderRadius: wp('4%'),
-    marginRight: 15,
+    width: wp('9%'),
+    height: wp('9%'),
+    borderRadius: wp('4.5%'),
+    marginRight: wp('4%'),
   },
 });
 

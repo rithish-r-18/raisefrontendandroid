@@ -4,12 +4,11 @@ import React, { useRef, useState } from "react";
 import { Animated, ScrollView, StatusBar, StyleSheet, Text, View } from "react-native";
 import { heightPercentageToDP as hp, widthPercentageToDP as wp } from 'react-native-responsive-screen';
 
-// 1. Import Shared Components
+
 import DrawerMenu from "../components/DrawerMenu";
 import Header from "../components/Header";
 import SettingAccordion from "./components/SettingAccordion";
 
-// 2. Import Data
 import { AccountItems } from "./Account/AccountItems";
 import { CollegeInfoItems } from "./CollegeInfo/CollegeInfoItems";
 import { HelpAndSupportItems } from "./HelpAndSupport/HelpAndSupportItems";

@@ -6,22 +6,22 @@ import {
   Users
 } from "lucide-react-native";
 
-import { useState, useRef } from "react";
+import { useRef, useState } from "react";
 import {
+  Animated,
   FlatList,
   SafeAreaView,
   StatusBar,
   StyleSheet,
   Text,
   TouchableOpacity,
-  View,
-  Animated
+  View
 } from "react-native";
 
 import { useRouter } from "expo-router";
 
-import Header from "./components/Header";
 import DrawerMenu from "./components/DrawerMenu";
+import Header from "./components/Header";
 
 const COLORS = {
   primary: "#4259FA",
@@ -36,7 +36,7 @@ export default function ScholarshipScreen() {
 
   const router = useRouter();
 
-  const [activeTab, setActiveTab] = useState("status");
+  const [activeTab, setActiveTab] = useState("eligible");
 
   // Drawer
   const [drawerOpen, setDrawerOpen] = useState(false);
